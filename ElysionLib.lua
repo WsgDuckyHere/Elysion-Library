@@ -1,4 +1,3 @@
--- Elysion UI library
 if getgenv().Zolar and getgenv().Zolar.Unload then
     getgenv().Zolar:Unload()
 end
@@ -322,6 +321,7 @@ local Library = { } do
     Library.TouchButtons = { }
     Library.TouchShields = { }
     Library.Searchables = { }
+    Library.MenuKeybind = Enum.KeyCode.G
     Library.Binding = false
     Library.UserScale = 1
     Library.Silent = false
@@ -5263,19 +5263,15 @@ local Library = { } do
             Z = 43
         })
 
-		function Keybind:Set(Key)
-		    Keybind.Key = Key
-		    PanelKey.Instance.Text = KeyName(Key)
-		    Keybind.Picking = false
-		
-		    if Keybind.Flag then
-		        Library.Flags[Keybind.Flag] = Key and tostring(Key) or "None"
-		    end
-		
-		    if Keybind.Flag == "menu_key" then
-		        Library.MenuKeybind = Key
-		    end
-		end
+        function Keybind:Set(Key)
+            Keybind.Key = Key
+            PanelKey.Instance.Text = KeyName(Key)
+            Keybind.Picking = false
+
+            if Keybind.Flag then
+                Library.Flags[Keybind.Flag] = Key and tostring(Key) or "None"
+            end
+        end
 
         function Keybind:Get()
             return Keybind.Key
@@ -6419,7 +6415,7 @@ local Library = { } do
 
         return Result
     end
-.
+
     Library:Connect(RunService.Heartbeat, function(Delta)
         if Library.ThemeDirty then
             Library.ThemeDirty = false
